@@ -2,8 +2,8 @@ import { formatPrice } from '../lib/format.js';
 
 export default function ProductCard({ product, index, onQuickView }) {
   return (
-    <article className="product-card">
-      <button type="button" className="product-media" onClick={() => onQuickView(product)}>
+    <article className="product-card" data-reveal style={{ '--d': `${(index % 4) * 90}ms` }}>
+      <button type="button" className="product-media" data-cursor-label="VIEW" onClick={() => onQuickView(product)}>
         <img src={product.image} alt={product.name} loading="lazy" />
         <span className="new-badge">{product.tag || 'NEW'}</span>
       </button>

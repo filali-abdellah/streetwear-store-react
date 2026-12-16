@@ -30,9 +30,9 @@ export default function CartDrawer({ open, onClose, onCheckout }) {
 
   return (
     <>
-      <div className="offcanvas-backdrop fade show" onClick={onClose} aria-hidden="true" />
+      <div className="offcanvas-backdrop fade show anim-backdrop" onClick={onClose} aria-hidden="true" />
       <aside
-        className="offcanvas offcanvas-end show cart-drawer"
+        className="offcanvas offcanvas-end show cart-drawer anim-drawer"
         tabIndex="-1"
         role="dialog"
         aria-modal="true"

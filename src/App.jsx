@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Header from './components/Header.jsx';
 import Logo from './components/Logo.jsx';
 import ProductGrid from './components/ProductGrid.jsx';
@@ -6,6 +6,7 @@ import QuickView from './components/QuickView.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
 import CheckoutForm from './components/CheckoutForm.jsx';
 import Footer from './components/Footer.jsx';
+import Cursor from './components/Cursor.jsx';
 import { categories, products } from './data/products.js';
 import { heroImage, signatureImage, storyImage, lookbookImages, categoryImages } from './data/images.js';
 import { formatPrice } from './lib/format.js';
@@ -20,6 +21,40 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+
+  // Scroll-reveal: fade/slide in anything marked data-reveal (staggered via --d).
+  useEffect(() => {
+    const els = document.querySelectorAll('[data-reveal]:not(.in-view)');
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('in-view'));
+      return undefined;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [view, activeCategory, search]);
+
+  // Subtle hero parallax (desktop, motion-safe).
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, 900);
+        document.documentElement.style.setProperty('--parallax', `${y * 0.12}px`);
+        document.documentElement.style.setProperty('--parallax-sm', `${y * -0.05}px`);
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); };
+  }, [view]);
 
   const visibleProducts = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -37,6 +72,7 @@ export default function App() {
   if (view === 'checkout') {
     return (
       <div id="top" className="page">
+        <Cursor />
         <Header onCartOpen={() => setCartOpen(true)} onShop={() => setView('shop')} />
         <main><CheckoutForm onBack={() => setView('shop')} onDone={() => setView('shop')} /></main>
         <Footer />
@@ -47,6 +83,7 @@ export default function App() {
 
   return (
     <div id="top" className="page">
+      <Cursor />
       <Header onCartOpen={() => setCartOpen(true)} />
 
       <section className="hero">
@@ -76,6 +113,18 @@ export default function App() {
         </aside>
       </section>
 
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((n) => (
+            <span key={n} className="marquee-chunk">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <span key={i}>FALEGO <i>✦</i> FLY WITH EGO <i>✦</i> DROP 001 <i>✦</i> STREETWEAR ESSENTIALS <i>✦</i>&nbsp;</span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
       <ProductGrid
         products={visibleProducts}
         categories={categories}
@@ -92,26 +141,26 @@ export default function App() {
           ['CARGO PANTS', 'Pants', categoryImages.cargo],
           ['ACCESSORIES', 'Accessories', categoryImages.accessories],
         ].map(([label, cat, img]) => (
-          <button key={label} type="button" className="cat-banner" onClick={() => goCategory(cat)}>
+          <button key={label} type="button" className="cat-banner" data-reveal data-cursor-label="SHOP" onClick={() => goCategory(cat)}>
             <img src={img} alt={label} loading="lazy" />
             <span className="cat-label"><Logo size={26} /><b>{label}</b><small>SHOP NOW →</small></span>
           </button>
         ))}
       </section>
 
-      <section className="lookbook" id="lookbook">
+      <section className="lookbook" id="lookbook" data-reveal>
         <div className="section-head">
           <h2>LOOKBOOK</h2><span className="head-line" />
           <span className="view-all">FOLLOW US @falego.official</span>
         </div>
         <div className="lookbook-strip">
           {lookbookImages.map((src, i) => (
-            <img key={i} src={src} alt={`FALEGO lookbook ${i + 1}`} loading="lazy" />
+            <img key={i} data-reveal style={{ '--d': `${i * 70}ms` }} src={src} alt={`FALEGO lookbook ${i + 1}`} loading="lazy" />
           ))}
         </div>
       </section>
 
-      <section className="story" id="story">
+      <section className="story" id="story" data-reveal>
         <div className="story-media">
           <img src={storyImage} alt="FALEGO hoodie back graphic" loading="lazy" />
           <span className="story-stamp"><Logo size={30} /><small>EST. 2026<br />FÈS, MOROCCO</small></span>
@@ -134,7 +183,7 @@ export default function App() {
         </ul>
       </section>
 
-      <section className="newsletter">
+      <section className="newsletter" data-reveal>
         <div>
           <h2>STAY IN THE LOOP</h2>
           <p>Get updates on new drops, exclusive offers and more.</p>

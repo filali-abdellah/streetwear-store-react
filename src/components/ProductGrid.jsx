@@ -3,11 +3,11 @@ import ProductCard from './ProductCard.jsx';
 export default function ProductGrid({ products, categories, activeCategory, onCategoryChange, search, onSearchChange, onQuickView }) {
   return (
     <section className="collection" id="shop">
-      <div className="section-head">
+      <div className="section-head" data-reveal>
         <h2>FEATURED COLLECTION</h2><span className="head-line" />
         <span className="view-all">VIEW ALL →</span>
       </div>
-      <div className="shop-tools">
+      <div className="shop-tools" data-reveal>
         <div className="cat-pills">
           {categories.map((c) => (
             <button key={c} type="button" className={c === activeCategory ? 'pill active' : 'pill'}

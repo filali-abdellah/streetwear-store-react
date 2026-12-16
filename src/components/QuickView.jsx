@@ -39,7 +39,7 @@ export default function QuickView({ product, onClose, onAdded }) {
 
   return (
     <>
-      <div className="modal-backdrop fade show" onClick={onClose} aria-hidden="true" />
+      <div className="modal-backdrop fade show anim-backdrop" onClick={onClose} aria-hidden="true" />
       <div
         className="modal fade show d-block"
         tabIndex="-1"
@@ -47,7 +47,7 @@ export default function QuickView({ product, onClose, onAdded }) {
         aria-modal="true"
         aria-label={`Quick view ${product.name}`}
       >
-        <div className="modal-dialog modal-dialog-centered modal-lg">
+        <div className="modal-dialog modal-dialog-centered modal-lg anim-modal">
           <div className="modal-content border-0 overflow-hidden">
             <div className="row g-0">
               <div
