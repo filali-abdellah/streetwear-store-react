@@ -1,32 +1,24 @@
 import { formatPrice } from '../lib/format.js';
 
-export default function ProductCard({ product, onQuickView }) {
+export default function ProductCard({ product, index, onQuickView }) {
   return (
-    <article className="card product-card h-100 border-0 shadow-sm">
-      <button
-        type="button"
-        className="product-visual btn p-0 text-start"
-
-        onClick={() => onQuickView(product)}
-        aria-label={`Quick view ${product.name}`}
-      >
-        <img className="product-photo" src={product.image} alt={product.name} loading="lazy" />
-        {product.tag && <span className="badge product-tag">{product.tag}</span>}
+    <article className="product-card">
+      <button type="button" className="product-media" onClick={() => onQuickView(product)}>
+        <img src={product.image} alt={product.name} loading="lazy" />
+        <span className="new-badge">{product.tag || 'NEW'}</span>
       </button>
-      <div className="card-body d-flex flex-column">
-        <p className="text-uppercase small text-secondary mb-1">{product.category}</p>
-        <h3 className="h6 card-title mb-2">{product.name}</h3>
-        <div className="mt-auto d-flex align-items-center justify-content-between gap-2">
-          <span className="fw-bold">{formatPrice(product.price)}</span>
-          <button
-            type="button"
-            className="btn btn-dark btn-sm"
-            onClick={() => onQuickView(product)}
-          >
-            Quick view
-          </button>
+      <div className="product-meta">
+        <span className="product-num">{String(index + 1).padStart(2, '0')}.</span>
+        <div>
+          <h3>{product.name.toUpperCase()}</h3>
+          <p>{product.category}</p>
+          <strong>{formatPrice(product.price)}</strong>
         </div>
+        <span className="color-dots"><i /><i className="light" /></span>
       </div>
+      <button type="button" className="quick-add" onClick={() => onQuickView(product)}>
+        Quick view +
+      </button>
     </article>
   );
 }

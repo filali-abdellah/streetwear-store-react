@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
 
 const CartContext = createContext(null);
-const STORAGE_KEY = 'monolith-supply-cart-v1';
+const STORAGE_KEY = 'falego-cart-v1';
 
 // A cart line is one product in one size: { productId, size, qty }
 function lineKey(line) {

@@ -88,8 +88,8 @@ const catalogue = [
     tag: null,
   },
   {
-    id: 'monolith-cap',
-    name: 'Monolith Five-Panel Cap',
+    id: 'falego-cap',
+    name: 'Falego Five-Panel Cap',
     price: 179,
     category: 'Accessories',
     description:
