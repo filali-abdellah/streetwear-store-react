@@ -75,7 +75,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
+  background: #e8e4de;
   width: 100%;
   border: 0;
   border-radius: 0;
@@ -180,4 +181,39 @@ body {
 .footer-link:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+.brand-logo {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.45rem;
+  object-fit: cover;
+  background: #fff;
+}
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
+}
+.product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.product-card:hover .product-photo {
+  transform: scale(1.04);
+}
+.product-photo-lg {
+  position: absolute;
+  inset: 0;
+}
+.product-visual-lg {
+  position: relative;
+}
+.cart-thumb {
+  object-fit: cover;
 }

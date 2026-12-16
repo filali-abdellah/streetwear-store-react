@@ -1,6 +1,8 @@
 // Demo catalogue. Prices are in Moroccan dirhams (MAD).
-// Visuals are CSS gradients + initials — no external images are loaded.
-export const products = [
+// Product photography is generated studio imagery, embedded via ./images.js.
+import { productImages } from './images.js';
+
+const catalogue = [
   {
     id: 'obsidian-hoodie',
     name: 'Obsidian Oversized Hoodie',
@@ -98,5 +100,7 @@ export const products = [
     tag: null,
   },
 ];
+
+export const products = catalogue.map((p) => ({ ...p, image: productImages[p.id] }));
 
 export const categories = ['All', ...new Set(products.map((p) => p.category))];

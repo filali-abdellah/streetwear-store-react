@@ -6,13 +6,11 @@ export default function ProductCard({ product, onQuickView }) {
       <button
         type="button"
         className="product-visual btn p-0 text-start"
-        style={{ background: product.gradient }}
+
         onClick={() => onQuickView(product)}
         aria-label={`Quick view ${product.name}`}
       >
-        <span className="product-initials" aria-hidden="true">
-          {product.initials}
-        </span>
+        <img className="product-photo" src={product.image} alt={product.name} loading="lazy" />
         {product.tag && <span className="badge product-tag">{product.tag}</span>}
       </button>
       <div className="card-body d-flex flex-column">

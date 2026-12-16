@@ -67,13 +67,7 @@ export default function CartDrawer({ open, onClose, onCheckout }) {
                     key={`${line.productId}__${line.size}`}
                     className="d-flex gap-3 py-3 border-bottom"
                   >
-                    <div
-                      className="cart-thumb"
-                      style={{ background: line.product.gradient }}
-                      aria-hidden="true"
-                    >
-                      {line.product.initials}
-                    </div>
+                    <img className="cart-thumb" src={line.product.image} alt={line.product.name} />
                     <div className="flex-grow-1">
                       <div className="d-flex justify-content-between gap-2">
                         <p className="fw-semibold mb-0">{line.product.name}</p>

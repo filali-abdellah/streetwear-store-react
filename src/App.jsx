@@ -6,6 +6,7 @@ import CartDrawer from './components/CartDrawer.jsx';
 import CheckoutForm from './components/CheckoutForm.jsx';
 import Footer from './components/Footer.jsx';
 import { categories, products } from './data/products.js';
+import { productImages } from './data/images.js';
 
 export default function App() {
   const [view, setView] = useState('shop'); // 'shop' | 'checkout'
@@ -47,6 +48,8 @@ export default function App() {
         <main>
           <section className="hero">
             <div className="container px-3 px-md-4 py-5">
+              <div className="row align-items-center g-4">
+                <div className="col-md-7">
               <p className="hero-kicker text-uppercase fw-semibold mb-2">
                 New season — demo drop
               </p>
@@ -63,6 +66,15 @@ export default function App() {
               <a href="#shop" className="btn btn-light fw-semibold">
                 Shop the drop
               </a>
+                </div>
+                <div className="col-md-5 d-none d-md-block">
+                  <img
+                    className="hero-photo"
+                    src={productImages['obsidian-hoodie']}
+                    alt="Obsidian Oversized Hoodie"
+                  />
+                </div>
+              </div>
             </div>
           </section>
 

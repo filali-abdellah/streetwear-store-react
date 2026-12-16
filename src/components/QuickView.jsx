@@ -52,11 +52,9 @@ export default function QuickView({ product, onClose, onAdded }) {
             <div className="row g-0">
               <div
                 className="col-md-5 product-visual product-visual-lg"
-                style={{ background: product.gradient }}
+
               >
-                <span className="product-initials" aria-hidden="true">
-                  {product.initials}
-                </span>
+                <img className="product-photo product-photo-lg" src={product.image} alt={product.name} />
                 {product.tag && <span className="badge product-tag">{product.tag}</span>}
               </div>
               <div className="col-md-7">

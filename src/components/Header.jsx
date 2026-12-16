@@ -1,4 +1,5 @@
 import { useCart } from '../context/CartContext.jsx';
+import { brandLogo } from '../data/images.js';
 
 export default function Header({ onCartOpen }) {
   const { itemCount } = useCart();
@@ -6,8 +7,11 @@ export default function Header({ onCartOpen }) {
   return (
     <header className="site-header sticky-top">
       <nav className="navbar navbar-expand navbar-dark container px-3 px-md-4">
-        <a className="navbar-brand brand" href="#top">
-          MONOLITH<span className="brand-accent"> SUPPLY</span>
+        <a className="navbar-brand brand d-flex align-items-center gap-2" href="#top">
+          <img className="brand-logo" src={brandLogo} alt="Monolith Supply logo" />
+          <span>
+            MONOLITH<span className="brand-accent"> SUPPLY</span>
+          </span>
         </a>
         <div className="navbar-nav ms-auto align-items-center gap-3">
           <a className="nav-link d-none d-sm-block" href="#shop">

@@ -1,11 +1,16 @@
+import { brandLogo } from '../data/images.js';
+
 export default function Footer() {
   return (
     <footer id="about" className="site-footer mt-auto">
       <div className="container px-3 px-md-4 py-5">
         <div className="row g-4">
           <div className="col-md-6">
-            <p className="brand mb-2">
-              MONOLITH<span className="brand-accent"> SUPPLY</span>
+            <p className="brand mb-2 d-flex align-items-center gap-2">
+              <img className="brand-logo" src={brandLogo} alt="Monolith Supply logo" />
+              <span>
+                MONOLITH<span className="brand-accent"> SUPPLY</span>
+              </span>
             </p>
             <p className="text-secondary small mb-0">
               A demo streetwear storefront built with React, JavaScript and Bootstrap.
