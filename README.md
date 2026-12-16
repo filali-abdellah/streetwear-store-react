@@ -11,8 +11,8 @@ through a complete checkout flow.
 ## Features
 
 - **Product grid** — 8 streetwear products defined in `src/data/products.js` (name, price in
-  MAD, category, description, sizes). Product visuals are CSS gradients with initials, so the
-  app loads no external images.
+  MAD, category, description, sizes) with generated studio product photography and a
+  Monolith Supply brand logo, embedded as data URIs in `src/data/images.js`.
 - **Category filter** — filter the grid by Hoodies, T-Shirts, Pants, Jackets or Accessories.
 - **Search** — live search across product name, category and description, with an empty
   state and a "clear filters" action.
