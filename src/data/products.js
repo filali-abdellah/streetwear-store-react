@@ -29,14 +29,14 @@ const catalogue = [
   },
   {
     id: 'signal-tee',
-    name: 'Signal Graphic Tee',
+    name: 'Essential Cream Tee',
     price: 249,
     category: 'T-Shirts',
     description:
-      'Boxy-fit tee in heavy 240 GSM cotton jersey with a screen-printed back graphic and ribbed collar that keeps its shape wash after wash.',
+      'Boxy-fit plain tee in heavy 240 GSM cream cotton jersey with a ribbed collar that keeps its shape wash after wash. The basic every fit starts with.',
     sizes: ['S', 'M', 'L', 'XL'],
     gradient: 'linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #f97316 100%)',
-    initials: 'SG',
+    initials: 'EC',
     tag: null,
   },
   {
@@ -45,7 +45,7 @@ const catalogue = [
     price: 899,
     category: 'Jackets',
     description:
-      'Water-resistant shell jacket with taped seams, a two-way zip and reflective details for after-dark visibility.',
+      'Matte black utility jacket with flap pockets, a two-way zip and a clean structured fit for after-dark city runs.',
     sizes: ['M', 'L', 'XL'],
     gradient: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #2563eb 100%)',
     initials: 'NU',
@@ -53,11 +53,11 @@ const catalogue = [
   },
   {
     id: 'atlas-sweatshirt',
-    name: 'Atlas Crewneck Sweatshirt',
+    name: 'Atlas Olive Crewneck',
     price: 399,
     category: 'Hoodies',
     description:
-      'Garment-dyed crewneck in loopback French terry with ribbed side gussets for movement and a relaxed, cropped body.',
+      'Plain olive crewneck in loopback French terry with ribbed cuffs and a relaxed body. Quiet colour, heavy feel.',
     sizes: ['S', 'M', 'L', 'XL'],
     gradient: 'linear-gradient(135deg, #14532d 0%, #166534 55%, #4ade80 100%)',
     initials: 'AC',
@@ -65,11 +65,11 @@ const catalogue = [
   },
   {
     id: 'static-shorts',
-    name: 'Static Mesh Shorts',
+    name: 'Static Black Mesh Shorts',
     price: 299,
     category: 'Pants',
     description:
-      'Above-the-knee mesh shorts with a drawstring waist, side pockets and an all-over tonal print. Summer uniform, sorted.',
+      'Above-the-knee plain black mesh shorts with a drawstring waist and side pockets. Summer uniform, sorted.',
     sizes: ['S', 'M', 'L'],
     gradient: 'linear-gradient(135deg, #581c87 0%, #7e22ce 55%, #c084fc 100%)',
     initials: 'SM',
@@ -93,7 +93,7 @@ const catalogue = [
     price: 179,
     category: 'Accessories',
     description:
-      'Structured five-panel cap in matte nylon with an adjustable strap and embroidered monogram on the front panel.',
+      'Structured black five-panel cap in matte nylon with an adjustable strap. Clean front, no noise.',
     sizes: ['One size'],
     gradient: 'linear-gradient(135deg, #713f12 0%, #a16207 55%, #eab308 100%)',
     initials: 'M5',

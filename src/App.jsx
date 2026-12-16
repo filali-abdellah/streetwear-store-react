@@ -7,7 +7,7 @@ import CartDrawer from './components/CartDrawer.jsx';
 import CheckoutForm from './components/CheckoutForm.jsx';
 import Footer from './components/Footer.jsx';
 import { categories, products } from './data/products.js';
-import { heroImage, storyImage, lookbookImages, categoryImages, productImages } from './data/images.js';
+import { heroImage, signatureImage, storyImage, lookbookImages, categoryImages } from './data/images.js';
 import { formatPrice } from './lib/format.js';
 
 const signature = products[0];
@@ -66,9 +66,9 @@ export default function App() {
         </div>
         <aside className="hero-panel">
           <span className="vertical-note">FALEGO / EST. 2026</span>
-          <img src={productImages['obsidian-hoodie']} alt={signature.name} />
+          <img src={signatureImage} alt="Signature hoodie fabric detail" />
           <h2>SIGNATURE HOODIE</h2>
-          <p>BLACK / CREAM<br />DROP 001</p>
+          <p>BLACK<br />DROP 001</p>
           <strong>{formatPrice(signature.price)}</strong>
           <button type="button" className="view-details" onClick={() => setQuickViewProduct(signature)}>
             VIEW DETAILS →
